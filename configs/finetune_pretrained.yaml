@@ -1,0 +1,45 @@
+# Pre-trained SegFormer-B0 fine-tuning configuration
+# Works on both RTX 3050 (6 GB, batch_size: 8) and HPC RTX A5000 (24 GB, batch_size: 32)
+
+experiment_name: segformer_b0_indoor_floor
+seed: 42
+
+model:
+  pretrained_id: nvidia/segformer-b0-finetuned-ade-512-512
+  floor_label_keywords: ["floor", "rug", "carpet"]
+  input_width: 384   # Exact 4:3 aspect ratio matching ESP32-CAM VGA/QVGA (divisible by 32)
+  input_height: 288
+
+data:
+  train_csv: data/splits/train.csv
+  val_csv: data/splits/val.csv
+  test_csv: data/splits/test.csv
+  num_workers: 4
+
+training:
+  epochs: 25
+  warmup_freeze_epochs: 3   # Freeze encoder early to protect ADE20K obstacle priors
+  batch_size: 8             # Safe default for RTX 3050 6GB (raise to 24-32 on HPC A5000)
+  lr_head: 3.0e-4
+  lr_encoder: 3.0e-5
+  weight_decay: 1.0e-2
+  mixed_precision: auto     # Uses bf16 on Ampere (RTX 3050 / A5000), fp16 fallback, off on CPU
+  grad_clip_norm: 1.0
+  early_stopping_patience: 8
+
+loss:
+  bce_weight: 0.6
+  dice_weight: 0.4
+  pos_weight: 0.75          # < 1.0 penalizes dangerous False-Safe predictions (obstacle called floor)
+  bottom_roi_weight: 1.5    # Emphasize close-range lower 50% of image where collisions happen
+
+steering:
+  roi_top_ratio: 0.50
+  danger_top_ratio: 0.82
+  floor_prob_threshold: 0.55
+  danger_stop_threshold: 0.35
+  center_caution_threshold: 0.60
+  kp_steer: 1.4
+  max_throttle: 0.75
+  min_throttle: 0.25
+  ema_alpha: 0.45           # Temporal smoothing factor for live inference

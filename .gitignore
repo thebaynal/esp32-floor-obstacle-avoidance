@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Local-only handoffs (never push)
+handoffs/
+
+# Datasets & raw videos (keep repo lightweight)
+data/raw_videos/
+data/frames/
+data/masks/
+data/previews/
+data/discarded/
+data/splits/
+!data/**/.gitkeep
+
+# Training outputs & intermediate weights (keep only the final trained ONNX model)
+runs/
+exports/*.onnx
+exports/*.onnx.data
+!exports/floor_seg_b0.onnx
+*.pt
+*.pth
+
+# IDE / OS
+.vscode/
+.DS_Store
+Thumbs.db

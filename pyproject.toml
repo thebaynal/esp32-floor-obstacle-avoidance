@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "floor-seg"
+version = "0.1.0"
+description = "Indoor floor vs. obstacle segmentation (SegFormer-B0) for ESP32-CAM robot car obstacle avoidance."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1",
+    "transformers>=4.40",
+    "albumentations>=1.4",
+    "opencv-python>=4.9",
+    "numpy>=1.26",
+    "pillow>=10.0",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+    "matplotlib>=3.8",
+    "onnx>=1.16",
+    "onnxscript>=0.1",
+    "onnxruntime-gpu>=1.18; sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "nvidia-curand; sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "onnxruntime>=1.18; sys_platform != 'linux' or platform_machine != 'x86_64'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+notebook = [
+    "ipykernel>=6.29",
+    "nbformat>=5.10",
+    "nbclient>=0.10",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "scripts"]

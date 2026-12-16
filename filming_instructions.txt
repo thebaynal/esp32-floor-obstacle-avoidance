@@ -1,0 +1,32 @@
+🤖 Robot Car Dataset Filming — Quick Instructions (~25–30 mins each)
+
+We need 4 short indoor videos per person (12 total → ~600–720 images) so our robot car can learn what's safe floor vs obstacles to steer around.
+
+📏 4 MUST-FOLLOW RULES (Everyone):
+
+1. Camera height: Hold your phone low near the floor (~10–15 cm / ankle height), tilted slightly downward so about half the screen is the floor. (Don't film from standing height!)
+2. Sideways ONLY: Film in Landscape (horizontal) — no vertical/portrait videos.
+3. Normal 1× lens: No 0.5× wide-angle, no Portrait mode, no Night mode.
+4. Move SLOW & steady: Record 20–30 sec per video, walking slowly like a robot car. Pause ~1 second when close to an obstacle (~20 cm) and at medium distance (~60 cm).
+
+🎬 Who Films What (4 Videos Each):
+
+Me (Hallways, Lighting & Floor Types):
+1. hallway_glare.mp4 — Open hallway, doorways, walls (straight & angled), shiny floor reflections/glare.
+2. dim_shadows.mp4 — Dim area, strong dark shadows on open floor, bright doorway/window light.
+3. corners_doors.mp4 — Closed/half-open doors, sharp 90° hallway corners, narrow doorways, and wall edges.
+4. floor_transitions.mp4 — Different floor textures (tile-to-carpet, rugs/doormats, doorway strips, patterned tiles).
+
+Renzzo (Furniture, Clutter & Hard Obstacles):
+1. chairs_tables.mp4 — Around/under chair legs, table legs, desks, and narrow passable gaps (~50 cm wide) between obstacles.
+2. clutter.mp4 — Everyday objects on the left, center, and right (close & medium range): shoes, bags, boxes, water bottles, trash bins, cables.
+3. moving_people.mp4 — Someone walking across, stepping in front, or standing in a hallway (legs/shoes at different angles/distances).
+4. low_camouflaged.mp4 — Tricky low or same-color objects: flat boxes, dark shoes on dark floor, light objects on light tiles, slippers, extension cords.
+
+Sean (4 Videos in Completely Different Rooms — For Testing!):
+1. val_room.mp4 — A different room/corridor from ours with mixed open floor, walls, chairs, and clutter.
+2. val_clutter_glare.mp4 — Another separate area with chairs/bags plus shiny floor glare and shadows.
+3. test_unseen.mp4 — A completely unseen room/hallway (different floor/lighting) + floor transitions or stairs/steps (stay safe!).
+4. test_obstacle_course.mp4 — A mini indoor obstacle course in an unseen room: slowly weaving past 5–6 mixed objects (chair, bag, box, shoes, wall corner).
+
+📤 How to Send: Upload the raw videos to Google Drive (or send as a File, not compressed chat video) with the exact filenames above. Thanks!

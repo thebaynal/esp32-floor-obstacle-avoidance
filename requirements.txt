@@ -1,0 +1,2 @@
+# Clean portable install via pyproject.toml (avoids machine-specific local paths)
+-e .[dev,notebook]
