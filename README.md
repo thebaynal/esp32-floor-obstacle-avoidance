@@ -1,7 +1,8 @@
-# Indoor Floor vs. Obstacle Segmentation (`SegFormer-B0`)
+# SegFormer Free-Space Navigation
 
-Real-time monocular obstacle avoidance for an ESP32-CAM robot car.
-Fine-tunes NVIDIA's pre-trained **`nvidia/segformer-b0-finetuned-ade-512-512`** (~14.5 MB ONNX) on floor-height indoor footage and exports to **ONNX Runtime CUDA** to run at **134.8 FPS (7.42 ms/frame)** on an **NVIDIA RTX 3050 (6 GB)** laptop GPU.
+**Monocular Open-Set Obstacle Detection & Avoidance via Fine-Tuned Semantic Floor Segmentation (`SegFormer-B0`)**
+
+Fine-tunes NVIDIA's hierarchical Vision Transformer (**`nvidia/segformer-b0-finetuned-ade-512-512`**, ~14.5 MB ONNX) with an exact LogSumExp binary head, `SegFormer-B4` teacher-assisted training pseudo-labeling, and an asymmetric safety-weighted BCE + Soft Dice loss. Exported to **ONNX Runtime CUDA**, it runs at **134.8 FPS (7.42 ms/frame)** on an **NVIDIA RTX 3050 (6 GB)** laptop GPU.
 
 ## Blind Test Results (Unseen Indoor Rooms, `N = 77` Hand-Verified Frames)
 
@@ -24,8 +25,8 @@ Instead of detecting only a closed list of known object classes, the model predi
 The trained model is included at `exports/floor_seg_b0.onnx` (`14.50 MB`, exact `0.000000` PyTorch-vs-ONNX parity):
 
 ```bash
-git clone https://github.com/thebaynal/esp32-floor-obstacle-avoidance.git
-cd esp32-floor-obstacle-avoidance
+git clone https://github.com/thebaynal/segformer-freespace-navigation.git
+cd segformer-freespace-navigation
 python3 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
